@@ -1,9 +1,17 @@
+// ====================
+// Elements References
+// ====================
 const hamburger = document.getElementById("hamburger");
 const mobileMenu = document.getElementById("mobileMenu");
 const closeMenu = document.getElementById("closeMenu");
 const backdrop = document.getElementById("backdrop");
 const menuLinks = mobileMenu.querySelectorAll("nav a");
+const whatsappBtns = document.querySelectorAll(".whatsappBtn");
+const faqItems = document.querySelectorAll(".faq-item");
 
+// ====================
+// Menu Functions
+// ====================
 function openMenu() {
   mobileMenu.classList.add("open");
   backdrop.classList.add("show");
@@ -14,6 +22,22 @@ function closeMenuFn() {
   backdrop.classList.remove("show");
 }
 
+// ====================
+// Video Function
+// ====================
+function playVideo() {
+  const img = document.querySelector(".video-tag");
+  const video = document.getElementById("mainVideo");
+
+  img.style.display = "none";
+  video.style.display = "block";
+  video.play();
+}
+
+// ====================
+// Event Listeners
+// ====================
+// Menu Events
 hamburger.addEventListener("click", openMenu);
 closeMenu.addEventListener("click", closeMenuFn);
 backdrop.addEventListener("click", closeMenuFn);
@@ -22,18 +46,17 @@ menuLinks.forEach((link) => {
   link.addEventListener("click", closeMenuFn);
 });
 
-const whatsappButtons = document.querySelectorAll(".whatsappBtn");
-
-whatsappButtons.forEach(function (btn) {
-  btn.addEventListener("click", function () {
+// WhatsApp Buttons
+whatsappBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
     window.open("https://wa.me/+966543960050", "_blank");
   });
 });
 
 // FAQ Accordion
-const faqItems = document.querySelectorAll(".faq-item");
 faqItems.forEach((item) => {
   const question = item.querySelector(".faq-question");
+
   question.addEventListener("click", () => {
     faqItems.forEach((i) => {
       if (i !== item) i.classList.remove("active");
@@ -43,8 +66,12 @@ faqItems.forEach((item) => {
   });
 });
 
-// select sec Swiper
-var selectSwiper = new Swiper(".select-swiper", {
+// ====================
+// Swiper Instances
+// ====================
+
+// Select Section Swiper
+const selectSwiper = new Swiper(".select-swiper", {
   slidesPerView: 3.5,
   spaceBetween: 25,
   speed: 1000,
@@ -54,22 +81,14 @@ var selectSwiper = new Swiper(".select-swiper", {
     disableOnInteraction: false,
   },
   breakpoints: {
-    0: {
-      slidesPerView: 2,
-      spaceBetween: 10,
-    },
-    768: {
-      slidesPerView: 2.5,
-      spaceBetween: 15,
-    },
-    1024: {
-      slidesPerView: 3.5,
-      spaceBetween: 20,
-    },
+    0: { slidesPerView: 2, spaceBetween: 10 },
+    768: { slidesPerView: 2.5, spaceBetween: 15 },
+    1024: { slidesPerView: 3.5, spaceBetween: 20 },
   },
 });
 
-var calenderSwiper = new Swiper(".calender-swiper", {
+// Calendar Swiper
+const calenderSwiper = new Swiper(".calender-swiper", {
   slidesPerView: 1.2,
   spaceBetween: 15,
   loop: true,
@@ -88,8 +107,8 @@ var calenderSwiper = new Swiper(".calender-swiper", {
   },
 });
 
-// status swiper
-var calenderSwiper = new Swiper(".status-swiper", {
+// Status Swiper
+const statusSwiper = new Swiper(".status-swiper", {
   slidesPerView: 3,
   spaceBetween: 15,
   loop: true,
@@ -99,17 +118,8 @@ var calenderSwiper = new Swiper(".status-swiper", {
     disableOnInteraction: false,
   },
   breakpoints: {
-    0: {
-      slidesPerView: 1.2,
-      spaceBetween: 10,
-    },
-    768: {
-      slidesPerView: 1.2,
-      spaceBetween: 15,
-    },
-    1024: {
-      slidesPerView: 3,
-      spaceBetween: 20,
-    },
+    0: { slidesPerView: 1.2, spaceBetween: 10 },
+    768: { slidesPerView: 1.2, spaceBetween: 15 },
+    1024: { slidesPerView: 3, spaceBetween: 20 },
   },
 });

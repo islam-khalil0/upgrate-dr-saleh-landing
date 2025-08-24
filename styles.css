@@ -374,7 +374,36 @@ header .container nav .active-link {
   align-items: start;
   justify-content: start;
   gap: 1rem;
-  padding: 2rem;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.why-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.why-box:hover::before {
+  animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
 }
 
 .why-box h4 {
@@ -415,7 +444,22 @@ header .container nav .active-link {
 }
 .benefits-sec .container .video-tag {
   width: 97%;
+  height: 600px;
   cursor: pointer;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 97%;
+  height: 600px;
+  cursor: pointer;
+}
+
+.hidden-video {
+  display: none;
+  width: 97%;
+  height: 600px;
+  border-radius: 15px;
 }
 
 .benefits-sec .container .content {
@@ -431,6 +475,7 @@ header .container nav .active-link {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  padding: 0 0 0.2rem 0;
 }
 .benefits-sec .container .content .grid-sys .Benefits-card {
   height: 160px;
@@ -442,6 +487,17 @@ header .container nav .active-link {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  transition: all 0.5s ease-in-out;
+}
+
+.benefits-sec .container .content .grid-sys .Benefits-card:hover {
+  background: #c6b19926;
+  box-shadow: 0 2px 5px rgba(198, 177, 153, 0.226);
+}
+
+.benefits-sec .container .content .grid-sys .dark-card:hover {
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(198, 177, 153, 0.205);
 }
 
 .benefits-sec .container .content .grid-sys .Benefits-card .icon {
@@ -520,6 +576,44 @@ header .container nav .active-link {
   justify-content: center;
   flex-direction: column;
   gap: 0.8rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform 0.4s ease;
+}
+
+.Types-calendar .container .grid-sys .card-calendar:hover {
+  transform: translateY(-4px);
+}
+
+.Types-calendar .container .grid-sys .card-calendar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.Types-calendar .container .grid-sys .card-calendar:hover::after {
+  animation: shine 1.5s ease forwards;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 120%;
+  }
 }
 
 .Types-calendar .container .grid-sys .card-calendar img {
@@ -1260,6 +1354,20 @@ footer .container .right .icon-list img {
     font-size: 11px;
   }
 
+  .benefits-sec .container .video-tag {
+    width: 100%;
+    height: auto;
+  }
+
+  .video-wrapper {
+    width: 100%;
+    height: auto;
+  }
+
+  .hidden-video {
+    width: 100%;
+    height: auto;
+  }
   /* calender */
   .Types-calendar .container .grid-sys {
     display: none;
