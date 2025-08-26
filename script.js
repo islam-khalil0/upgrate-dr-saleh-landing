@@ -25,14 +25,16 @@ function closeMenuFn() {
 // ====================
 // Video Function
 // ====================
-function playVideo() {
-  const img = document.querySelector(".video-tag");
-  const video = document.getElementById("mainVideo");
+document.querySelectorAll(".video-poster").forEach(video => {
+  video.addEventListener("click", function () {
+    if (this.paused) {
+      this.play();
+    } else {
+      this.pause();
+    }
+  });
+});
 
-  img.style.display = "none";
-  video.style.display = "block";
-  video.play();
-}
 
 // ====================
 // Event Listeners
@@ -123,3 +125,18 @@ const statusSwiper = new Swiper(".status-swiper", {
     1024: { slidesPerView: 3, spaceBetween: 20 },
   },
 });
+
+// video swiper
+const swiper = new Swiper(".video-swiper", {
+  loop: false,
+  pagination: { el: ".swiper-pagination", clickable: true },
+  spaceBetween: 10,
+});
+
+swiper.on("slideChange", function () {
+  document.querySelectorAll(".video-poster").forEach((video) => {
+    video.pause();
+    video.currentTime = 0;
+  });
+});
+
